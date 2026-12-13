@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-231020-40C6-FactorialDivisorRatiosDenseForLogarithmicShifts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8a7c359c4ca84356e82ddfcb401f6429b0aa02f1da1b676fc70ad3383dbf8f0e",
+      "source": {
+        "revision": "7def3c64eb21936c7aa106236e1143fe279fe178",
+        "path": "README.md",
+        "sha256": "58f9494ccc6ed7f6f5b74cb2e25e86d0ce63f0482bb555012bd6331a01e80102",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 9, p. 83, the conjecture beginning “Probably”.",
+        "prior_credit": "Erdős and Ronald L. Graham stated the conjecture. Erdős, S. W. Graham, Ivić and Pomerance supply the lower-limit estimate. Maynard’s prime-cluster theorem supplies arbitrarily large ratios. The Formal Conjectures authors supplied the pinned statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are the values\n$$\nR\\bigl(n,\\lfloor\\log n\\rfloor\\bigr),\\qquad n=1,2,\\ldots,\n$$\ndense in $(1,\\infty)$? Equivalently, for any real numbers $1<a<b$, must one of these ratios lie in $(a,b)$?",
+          "title": "Erdős Problem 420 (ii) — Density of factorial divisor ratios at logarithmic shifts",
+          "value": "A checked answer would settle whether the ratios approximate every real value above one at the fixed logarithmic shift."
+        },
+        "zh": {
+          "statement": "这些比值\n$$\nR\\bigl(n,\\lfloor\\log n\\rfloor\\bigr),\\qquad n=1,2,\\ldots,\n$$\n是否在 $(1,\\infty)$ 中稠密？也就是说，任取实数 $1<a<b$，是否至少有一个比值落在 $(a,b)$ 中？",
+          "title": "Erdős 问题 420（二）阶乘约数个数之比在对数平移下的稠密性",
+          "value": "形式化答案将确定，在固定对数平移下，这些比值能否逼近每个大于一的实数。"
+        }
+      }
+    }
+  }
 }
