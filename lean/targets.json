@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8a7c359c4ca84356e82ddfcb401f6429b0aa02f1da1b676fc70ad3383dbf8f0e",
-      "source": {
-        "revision": "4a1362aff5a52db241228c88a68d29ff50278f9e",
-        "path": "README.md",
-        "sha256": "05cd9e629d41f77e10005562deee3fe2baf2240a4defbbb346caa0ced52657b1",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 9, p. 83, the conjecture beginning “Probably”.",
-        "prior_credit": "Erdős and Ronald L. Graham stated the conjecture. Erdős, S. W. Graham, Ivić and Pomerance supply the lower-limit estimate. Maynard’s prime-cluster theorem supplies arbitrarily large ratios. The Formal Conjectures authors supplied the pinned statement."
-      },
       "reading": {
         "en": {
           "statement": "Are the values\n$$\nR\\bigl(n,\\lfloor\\log n\\rfloor\\bigr),\\qquad n=1,2,\\ldots,\n$$\ndense in $(1,\\infty)$? Equivalently, for any real numbers $1<a<b$, must one of these ratios lie in $(a,b)$?",
@@ -36,7 +23,44 @@
           "title": "Erdős 问题 420（二）阶乘约数个数之比在对数平移下的稠密性",
           "value": "形式化答案将确定，在固定对数平移下，这些比值能否逼近每个大于一的实数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Lean 规定 Real.log 0 等于零，零阶乘等于一，因此指标零所得比值为一。指标一也以零平移给出比值一。开区间测试在一以上，新增指标零也没有新增取值。",
+        "correspondence": {
+          "conclusion": "原书的处处稠密与双语题面的每个一以上开区间均被命中等价。Lean 用 Set.Ioi 包含于值域闭包来表达每个一以上实数都是值域的闭包点。",
+          "correspondence": "区间取中点即可把闭包包含式转为命中条件。在一以上点的任一开邻域内取含该点且完全位于一以上的开区间，命中条件便推出该点属于闭包。正指标值域与自然数全指标值域相同。",
+          "definitions": "原书的 d、冻结双语稿的 τ 及 Lean 的 ArithmeticFunction.sigma 0 都计数正约数。对自然数求阶乘后分别计数，将两个计数转成实数后相除。Real.log 和 Nat.floor 实现固定平移。",
+          "hypotheses": "正文取正整数指标与非负整数平移。对于正整数，实自然对数非负，自然数下整与通常下整一致。两个阶乘均非零，分母的正约数计数至少为一。",
+          "reviewer": "site-review-W69YmBtjYA3sAKGckGnjT6C2ibRXOKVgeiuhxAhio0Y",
+          "scope": "此命题固定平移为自然对数的下整。原书另设大指数对数幂平移的发散问题及一般单调平移的稠密问题。EGIP96 和 Maynard 提供此固定平移的两项子列结果。",
+          "source_statement": "Erdős 与 Ronald L. Graham 在 1980 年原书第 9 节印本第 83 页以 “Probably” 提出猜想，问固定的对数下整平移所得阶乘约数比是否在一以上处处稠密。"
+        },
+        "dependencies": "Target.lean 导入 Mathlib，命题使用正约数计数、阶乘、实数强制转换与除法、实自然对数、自然数下整、值域与闭包。固定上游声明展开 F 后与该命题一致。",
+        "domains": "正约数计数接收正自然数阶乘。Lean 中指标和平移是自然数，输出及区间端点为实数。区间的两端严格大于一且严格有序。",
+        "evidence": {
+          "audit_sha256": "ce6aef1b6a19f8695a310e9c9b7adc6136674884469bb49755980903678572ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1682bbde94a78f425aff29681250cf1941b6492c50c60baf8238a05589181f91"
+        },
+        "nonvacuity": "实端点条件允许非空区间，例如 (2,3)。当 n 为 5 时平移为 1，所得比值为 30/16，命中 (7/4,2)。证明存在一以上的开区间避开全部取值即可否证命题。",
+        "preparer": "site-publication-4a1362aff5a52db241228c88a68d29ff50278f9e",
+        "reviewer": "site-review-W69YmBtjYA3sAKGckGnjT6C2ibRXOKVgeiuhxAhio0Y",
+        "source_sha256": "05cd9e629d41f77e10005562deee3fe2baf2240a4defbbb346caa0ced52657b1",
+        "target_digest": "8a7c359c4ca84356e82ddfcb401f6429b0aa02f1da1b676fc70ad3383dbf8f0e"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 9, p. 83, the conjecture beginning “Probably”.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Ronald L. Graham stated the conjecture. Erdős, S. W. Graham, Ivić and Pomerance supply the lower-limit estimate. Maynard’s prime-cluster theorem supplies arbitrarily large ratios. The Formal Conjectures authors supplied the pinned statement.",
+        "revision": "4a1362aff5a52db241228c88a68d29ff50278f9e",
+        "sha256": "05cd9e629d41f77e10005562deee3fe2baf2240a4defbbb346caa0ced52657b1"
+      },
+      "state": "ready",
+      "target_digest": "8a7c359c4ca84356e82ddfcb401f6429b0aa02f1da1b676fc70ad3383dbf8f0e"
     }
   }
 }
