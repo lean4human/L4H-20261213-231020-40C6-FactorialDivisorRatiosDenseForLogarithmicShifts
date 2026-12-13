@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "h 等于零时两个阶乘相同，比值为一。n 等于零时最终命题调用的平移由 Real.log 0 的约定给出零，分母来自零阶乘，所得一已由正指标一取到。",
+      "clause": "factorial-divisor-ratio",
+      "conclusion": "内联 ratio 在每一对正文允许的指标和平移上逐点等于原书和双语稿的约数比。展开固定上游 F 所使用的约数函数与阶乘次序也逐项相同。",
+      "definitions": "ArithmeticFunction.sigma 0 对正自然数的每个正约数求零次幂之和，每项为一。分子在 n 加 h 的阶乘上求和，分母在 n 的阶乘上求和，分别转换为实数后相除。",
+      "dependencies": "此条款由 Mathlib 的 ArithmeticFunction.sigma、Nat.factorial、自然数到实数的强制转换及实数除法解释。固定上游第 49 至 50 行用同一除式定义 F。",
+      "hypotheses": "非负平移保证 n 加 h 在自然数内。两个阶乘始终为正且均有正约数一，故分母转为实数后严格为正，定义在每个允许指标处都有通常的比值。",
+      "nonvacuity": "该定义容许 h 为零时的比值一，也容许 n 为五且 h 为一时的三十除以十六。阶乘之间的整除关系给出每个比值至少为一，正分母保证该下界有通常的数学含义。",
+      "quantifiers": "冻结定义适用于每个正整数 n 与每个非负整数 h。Lean 的局部定义对自然数 n、h 计算同一个实数值，外层命题随后把 h 固定为该 n 的对数下整。",
+      "scope_and_credit": "原书 Paul Erdős 和 Ronald L. Graham 的阶乘约数比是本定义的来源。Formal Conjectures 作者把它写成 F，本站目标将同一公式内联并在稠密性条款中使用。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 n 等于零处，Lean 的全定义实对数和零阶乘给出比值一，n 等于一同样给出一。因此自然数值域和正指标值域相同。一可以是值域点，区间条件的待逼近实点仍严格大于一。",
+      "clause": "fixed-logarithmic-shift-density",
+      "conclusion": "从闭包包含式取区间中点，其开邻域 (a,b) 必含一个比值。反过来，对任意大于一的实点及任一开邻域，取其中一个包含该点且完全位于一以上的开区间，命中即推出该点在闭包中。",
+      "definitions": "Set.Ioi 指实数一以上的开射线。Set.range 收集固定平移比值。Nat.floor 对非负的 Real.log 给出通常下整，closure 在实数通常拓扑下解释。",
+      "dependencies": "本条款依赖 Mathlib 的 Real.log、Nat.floor、Set.Ioi、Set.range 及实数闭包。固定的 Erdos420.erdos_420.parts.ii 展开 F 后给出这一类型，其证明体标记为 sorry。",
+      "hypotheses": "正整数指标的自然对数至少为零，所以所得平移非负。端点严格有序且开区间完全位于一以上。比值分母为正，Lean 范围中的每个对应值有定义。",
+      "nonvacuity": "一以上确有非空开区间，如 (2,3)。正向要求逐一命中所有这类区间。否证需要一个这样的区间被全部指标避开。趋近一与无界两个子列合起来也容许中间存在空区间。",
+      "quantifiers": "任意实数端点 a、b 只要满足一小于 a 且 a 小于 b，就需要存在正整数 n 使该比值严格夹在两端之间。闭包包含式对每个大于一的实点和每个开邻域作同样的存在要求，指标可随邻域变化。",
+      "scope_and_credit": "Erdős 和 Ronald L. Graham 提出固定对数下整平移的完整猜想。EGIP96 的估计支持下极限为一，Maynard 的定理支持上极限为正无穷，Formal Conjectures 作者提供该猜想的固定陈述。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1682bbde94a78f425aff29681250cf1941b6492c50c60baf8238a05589181f91",
+  "repository": "lean4human/L4H-20261213-231020-40C6-FactorialDivisorRatiosDenseForLogarithmicShifts",
+  "reviewer_operation": "site-review-W69YmBtjYA3sAKGckGnjT6C2ibRXOKVgeiuhxAhio0Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原书第 9 节印本第 83 页（PDF 第 79 页）先以 d 计数约数，随后在 “Probably” 后写固定平移的比值 d((n+[log n])!)/d(n!)，并写 “is everywhere dense in (1, ∞) but of course we cannot prove this.” 冻结双语稿保留正整数指标、对数下整和全部一以上区间。两条审核条款覆盖约数比定义及固定平移的完整稠密性断言。固定上游同名第 ii 问的 F 展开后给出同一闭包包含式。EGIP96 给出趋于一的子列，Maynard 的定理可推出趋于无穷的子列。两项结果合起来仍只约束部分取值，完整断言要求命中每个一以上的非空开区间。",
+  "source_digest": "05cd9e629d41f77e10005562deee3fe2baf2240a4defbbb346caa0ced52657b1",
+  "target_id": "proposition"
+}
